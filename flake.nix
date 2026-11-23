@@ -22,11 +22,12 @@
         cargoToml = (builtins.fromTOML (builtins.readFile ./Cargo.toml)).package;
 
         rs = v_flakes.rs { inherit pkgs rust; };
+        oldestSupportedVersion = "nightly-2026-06-29";
         github = v_flakes.github {
           inherit pkgs pname rs;
           enable = true;
           cache = { cachix = "ev-invest"; };
-          lastSupportedVersion = "nightly-2026-05-12";
+          inherit oldestSupportedVersion;
           containerRelease = { registry = "ghcr.io/ev-main"; };
           gitignore.extra = ''
             ## Env
