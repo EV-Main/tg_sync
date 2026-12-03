@@ -28,7 +28,7 @@
           enable = true;
           cache = { cachix = "ev-invest"; };
           inherit oldestSupportedVersion;
-          containerRelease = { registry = "ghcr.io/ev-main"; };
+          containerRelease = { };
           gitignore.extra = ''
             ## Env
             .env
@@ -61,8 +61,12 @@
         # are authored in gitops' flake; only the bot token and the webhook URLs are
         # secret, and they arrive through the optional `kubernetes-tg-sync` envFrom.
         containerStd = v_flakes.container.implement {
-          inherit pkgs pname;
+          inherit pkgs;
           containers."" = {
+            secretEnv = {
+              DISCORD_BOT_TOKEN = "required";
+              TELEGRAM_BOT_TOKEN = "required";
+            };
             port = 55680;
             healthPath = "/health";
             criticality = "normal";
